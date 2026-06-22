@@ -1,0 +1,242 @@
+/* ==========================================================================
+   SDS (Simple Design System) — Design Tokens
+   ========================================================================== */
+:root {
+  /* Color — neutral */
+  --sds-color-background-default: #ffffff;
+  --sds-color-text-default: #000000;
+  --sds-color-text-strong: #111827;
+  --sds-color-border-default: #e5e7eb;
+
+  /* Color — brand (switch "on" state) */
+  --sds-color-brand-default: #3b82f6;
+
+  /* Color — switch */
+  --sds-color-switch-track-off: #e5e7eb;
+  --sds-color-switch-thumb: #ffffff;
+
+  /* Color — avatar fallback (purple/magenta tone from the design) */
+  --sds-color-avatar-fallback: radial-gradient(
+    circle at 30% 25%,
+    #5b2a8c 0%,
+    #7a1f6b 55%,
+    #9d2b62 100%
+  );
+
+  /* Typography */
+  --sds-font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  --sds-font-size-heading: 24px;
+  --sds-font-size-body: 16px;
+  --sds-font-weight-regular: 400;
+  --sds-font-weight-medium: 500;
+  --sds-font-weight-bold: 700;
+
+  /* Spacing */
+  --sds-space-400: 16px;
+  --sds-space-600: 24px;
+  --sds-space-card-gap: 57px;
+  --sds-space-page-x: 26px;
+  --sds-space-page-y: 99px;
+
+  /* Sizing */
+  --sds-size-avatar: 124px;
+  --sds-size-switch-width: 44px;
+  --sds-size-switch-height: 24px;
+  --sds-size-switch-thumb: 20px;
+
+  /* Radius */
+  --sds-radius-full: 9999px;
+
+  /* Motion */
+  --sds-motion-duration: 180ms;
+  --sds-motion-easing: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   Reset
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--sds-font-family);
+  background: var(--sds-color-background-default);
+  color: var(--sds-color-text-default);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   Frame + Card layout
+   ========================================================================== */
+.sds-frame {
+  width: 100%;
+  max-width: 390px;
+  background: var(--sds-color-background-default);
+}
+
+.sds-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sds-space-card-gap);
+  padding: var(--sds-space-page-y) var(--sds-space-page-x);
+  width: 100%;
+}
+
+/* ==========================================================================
+   SDS Avatar
+   ========================================================================== */
+.sds-avatar {
+  flex-shrink: 0;
+  width: var(--sds-size-avatar);
+  height: var(--sds-size-avatar);
+  border-radius: var(--sds-radius-full);
+  overflow: hidden;
+  /* fallback shown if the remote image fails to load */
+  background: var(--sds-color-avatar-fallback);
+}
+
+.sds-avatar__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   SDS Text
+   ========================================================================== */
+.sds-text-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-space-400);
+  width: 100%;
+  text-align: center;
+  word-break: break-word;
+}
+
+.sds-text {
+  margin: 0;
+  color: var(--sds-color-text-default);
+  line-height: normal;
+}
+
+.sds-text--heading {
+  font-size: var(--sds-font-size-heading);
+  font-weight: var(--sds-font-weight-bold);
+}
+
+.sds-text--body {
+  font-size: var(--sds-font-size-body);
+  font-weight: var(--sds-font-weight-regular);
+}
+
+/* ==========================================================================
+   SDS Settings list
+   ========================================================================== */
+.sds-settings-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.sds-settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sds-space-400);
+  padding: var(--sds-space-400) 0;
+  width: 100%;
+}
+
+.sds-settings-row__label {
+  font-size: var(--sds-font-size-body);
+  font-weight: var(--sds-font-weight-medium);
+  color: var(--sds-color-text-strong);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sds-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--sds-color-border-default);
+}
+
+/* ==========================================================================
+   SDS Switch
+   ========================================================================== */
+.sds-switch {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  width: var(--sds-size-switch-width);
+  height: var(--sds-size-switch-height);
+  cursor: pointer;
+}
+
+/* Visually hidden but accessible native control */
+.sds-switch__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.sds-switch__track {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--sds-radius-full);
+  background: var(--sds-color-switch-track-off);
+  transition: background var(--sds-motion-duration) var(--sds-motion-easing);
+}
+
+.sds-switch__thumb {
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  width: var(--sds-size-switch-thumb);
+  height: var(--sds-size-switch-thumb);
+  border-radius: var(--sds-radius-full);
+  background: var(--sds-color-switch-thumb);
+  transform: translateY(-50%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  transition: transform var(--sds-motion-duration) var(--sds-motion-easing);
+}
+
+/* Checked (on) state */
+.sds-switch__input:checked ~ .sds-switch__track {
+  background: var(--sds-color-brand-default);
+}
+
+.sds-switch__input:checked ~ .sds-switch__track .sds-switch__thumb {
+  transform: translateY(-50%)
+    translateX(
+      calc(
+        var(--sds-size-switch-width) - var(--sds-size-switch-thumb) - 4px
+      )
+    );
+}
+
+/* Focus ring for keyboard users */
+.sds-switch__input:focus-visible ~ .sds-switch__track {
+  outline: 2px solid var(--sds-color-brand-default);
+  outline-offset: 2px;
+}

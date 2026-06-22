@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dilema do Raphinha</title>
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Frame: container that centers the card content vertically -->
+    <main class="sds-frame">
+      <div class="sds-card" data-node-id="1:2">
+        <!-- SDS Avatar -->
+        <div class="sds-avatar" data-node-id="1:8">
+          <img
+            class="sds-avatar__image"
+            src="https://www.figma.com/api/mcp/asset/ad206468-06de-4f6c-bbef-bd9137507c85"
+            alt="Foto do Raphinha"
+            width="124"
+            height="124"
+          />
+        </div>
+
+        <!-- SDS Text block -->
+        <div class="sds-text-block" data-node-id="1:10">
+          <h1 class="sds-text sds-text--heading" data-node-id="1:3">
+            Dilema do Raphinha
+          </h1>
+          <p class="sds-text sds-text--body" data-node-id="1:9">
+            Ajude o maior atacante brasileiro trançudo das américas, o baluarte
+            do ataque de espaços, a flecha de tranças e creme Pantene, autarquia
+            do espaço vazio a resolver seu dilema.
+          </p>
+        </div>
+
+        <!-- SDS Settings list: two opposite switches -->
+        <div class="sds-settings-list" data-node-id="2:3" data-name="settings-list">
+          <div class="sds-settings-row" data-node-id="2:4">
+            <label class="sds-settings-row__label" for="switch-gol">
+              Marcar o gol
+            </label>
+            <!-- SDS Switch -->
+            <label class="sds-switch" data-node-id="2:6">
+              <input
+                type="checkbox"
+                id="switch-gol"
+                class="sds-switch__input"
+                role="switch"
+                checked
+                data-opposite="switch-impedido"
+              />
+              <span class="sds-switch__track" aria-hidden="true">
+                <span class="sds-switch__thumb"></span>
+              </span>
+            </label>
+          </div>
+
+          <div class="sds-divider" data-node-id="2:8" data-name="divider"></div>
+
+          <div class="sds-settings-row" data-node-id="2:9">
+            <label class="sds-settings-row__label" for="switch-impedido">
+              Estar em posição regular
+            </label>
+            <!-- SDS Switch -->
+            <label class="sds-switch" data-node-id="2:11">
+              <input
+                type="checkbox"
+                id="switch-impedido"
+                class="sds-switch__input"
+                role="switch"
+                data-opposite="switch-gol"
+              />
+              <span class="sds-switch__track" aria-hidden="true">
+                <span class="sds-switch__thumb"></span>
+              </span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
